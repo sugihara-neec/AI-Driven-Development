@@ -9,15 +9,34 @@ function addTask() {
     }
 
     const li = document.createElement('li');
-    li.textContent = taskText;
+    const span = document.createElement('span');
+    span.textContent = taskText;
+    li.appendChild(span);
+
+    // 削除ボタンを作成
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = '削除';
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.addEventListener('click', function() {
+        li.remove();
+        updateTaskCount();
+    });
+    li.appendChild(deleteBtn);
+
     list.appendChild(li);
     input.value = '';
+    updateTaskCount();
+}
+
+function updateTaskCount() {
+    const list = document.getElementById('todo-list');
+    const count = list.querySelectorAll('li').length;
+    document.getElementById('task-count').textContent = count;
 }
 
 document.getElementById('add-btn').addEventListener('click', addTask);
-
-// 2. 削除機能 (未実装)
-// TODO: 各タスクに削除ボタンを付けて、クリックしたら消えるようにする
-
-// 3. カウント機能 (未実装)
-// TODO: タスクの数に応じて「残りタスク」の数字を更新する
+document.getElementById('todo-input').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        addTask();
+    }
+});
